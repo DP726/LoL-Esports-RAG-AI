@@ -14,6 +14,13 @@ import faiss
 
 import numpy as np
 
+from openai import OpenAI
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+AI_API_KEY = os.getenv("AI_API_KEY")
+
 # Configs for PDF processing
 pipeline_options = PdfPipelineOptions()
 pipeline_options.do_ocr = False
@@ -89,3 +96,32 @@ D, I = index.search(q_embedding, 3)
 res = np.array(textChunks)[I]
 
 print(res)
+
+client = OpenAI(
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+    api_key=AI_API_KEY
+)
+
+response = client.chat.completions.create(
+    model="gemini-3.8-flash",
+    messages=[
+        {
+            "role": "system",
+            "content": "Answer only from the provided context. Do not use outside knowledge. If the answer is not in the context, say you don't know."
+        },
+        {
+            "role": "user",
+            "content": f"""Context:
+            <context>
+                {res}
+            </context>
+
+            Question:
+            <question>
+            What causes the live game to pause?
+            </question>"""
+        }
+    ]
+)
+
+print(response.choices[0].message.content)
