@@ -8,4 +8,4 @@ Eventually, it will cover major-region specific rules in the LCS, LEC, LCK, and 
 - LangChain
 - FAISS
 - Embedding Model: BAAI/bge-small-en-v1.5
-- LLM: To Add
+- LLM: Gemini 3.8 Flash
